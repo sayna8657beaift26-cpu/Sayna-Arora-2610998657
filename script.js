@@ -369,7 +369,7 @@ function renderPanel() {
       try { await navigator.clipboard.writeText(item.code); document.getElementById("copyCode").textContent="Copied!"; }
       catch { document.getElementById("copyCode").textContent="Select and copy"; }
     });
-  } } else {
+  } else {
     if (currentPractical === 0) {
       panel.innerHTML = `
         <h3>Output / Observation</h3>
