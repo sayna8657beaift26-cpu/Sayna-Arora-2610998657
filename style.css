@@ -79,3 +79,12 @@
         grid-template-columns: 1fr !important;
     }
 }
+.student-details strong {
+    display: block !important;
+    margin-top: 12px;
+    color: #202a3a !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
