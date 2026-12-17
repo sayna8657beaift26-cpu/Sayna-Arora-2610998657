@@ -369,8 +369,63 @@ function renderPanel() {
       try { await navigator.clipboard.writeText(item.code); document.getElementById("copyCode").textContent="Copied!"; }
       catch { document.getElementById("copyCode").textContent="Select and copy"; }
     });
-  } else {
-    panel.innerHTML = `<h3>Expected Output / Observation</h3><div class="output-box"><h4>Result</h4><p>${item.output}</p></div><h4>Conclusion</h4><p>Thus, the objectives of Practical ${currentPractical+1} have been studied and demonstrated using the relevant web technologies.</p>`;
+  } } else {
+    if (currentPractical === 0) {
+      panel.innerHTML = `
+        <h3>Output / Observation</h3>
+        <div class="output-box">
+          <h4>Result</h4>
+          <p>${item.output}</p>
+          <p>Open your browser's Developer Tools and select the Network tab to observe HTTP requests.</p>
+        </div>
+      `;
+    } else {
+      let previewHTML = item.code;
+
+      // Practical 4: combine HTML and separate CSS for preview
+      if (currentPractical === 3) {
+        const marker = "/* Save the following in a separate file named style.css */";
+        const splitAt = previewHTML.indexOf(marker);
+
+        if (splitAt !== -1) {
+          const css = previewHTML.slice(splitAt + marker.length);
+          previewHTML = previewHTML.slice(0, splitAt);
+
+          previewHTML = previewHTML.replace(
+            "</head>",
+            `<style>${css}</style></head>`
+          );
+        }
+      }
+
+      panel.innerHTML = `
+        <h3>Live Website Preview</h3>
+        <div class="output-box">
+          <h4>Result</h4>
+          <p>${item.output}</p>
+        </div>
+
+        <div style="margin-top:20px;">
+          <iframe
+            id="outputPreview"
+            title="Practical website preview"
+            sandbox="allow-scripts allow-forms"
+            style="
+              width:100%;
+              height:480px;
+              border:1px solid #ccc;
+              border-radius:10px;
+              background:white;
+            ">
+          </iframe>
+        </div>
+
+        <h4 style="margin-top:20px;">Conclusion</h4>
+        <p>Thus, the objectives of Practical ${currentPractical+1} have been studied and demonstrated using the relevant web technologies.</p>
+      `;
+
+      document.getElementById("outputPreview").srcdoc = previewHTML;
+    }
   }
 }
 document.querySelectorAll(".nav-item").forEach(button=>{
