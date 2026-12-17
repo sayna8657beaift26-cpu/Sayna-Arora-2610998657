@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Introduction to Web Technologies practical file by Sayna Arora, Chitkara University.">
+  <title>HTML Practical File | Sayna Arora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/chitkara-logo.webp" alt="Chitkara University logo" onerror="this.style.display='none'">
+      <div><strong>CHITKARA UNIVERSITY</strong><span>Introduction to Web Technologies</span></div>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle practical menu">☰</button>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="student-card">
+        <div class="avatar">SA</div>
+        <div><strong>Sayna Arora</strong><small>Roll No. 2610998657</small></div>
+      </div>
+      <p class="side-label">PRACTICAL INDEX</p>
+      <nav id="practicalNav" aria-label="Practical navigation">
+        <button class="nav-item active" data-practical="0"><span>01</span><b>Client–Server & HTTP</b></button>
+        <button class="nav-item" data-practical="1"><span>02</span><b>HTML Blog Page</b></button>
+        <button class="nav-item" data-practical="2"><span>03</span><b>HTML Forms & Tables</b></button>
+        <button class="nav-item" data-practical="3"><span>04</span><b>CSS Selectors</b></button>
+        <button class="nav-item" data-practical="4"><span>05</span><b>CSS Box Model</b></button>
+        <button class="nav-item" data-practical="5"><span>06</span><b>Responsive Design</b></button>
+        <button class="nav-item" data-practical="6"><span>07</span><b>CSS Effects & Animation</b></button>
+        <button class="nav-item" data-practical="7"><span>08</span><b>Bootstrap & GitHub Pages</b></button>
+      </nav>
+      <a class="download-link" href="practical1.pdf" target="_blank" rel="noopener">↗ Open Practical 1 PDF</a>
+    </aside>
+
+    <section class="content">
+      <div class="welcome-strip">
+        <div><span class="eyebrow">PRACTICAL SUBMISSION · 2026</span><h1>HTML Practical File</h1>
+          <p>Introduction to Web Technologies</p></div>
+        <div class="university-mark">CU<span>✦</span></div>
+      </div>
+
+      <div class="student-details">
+        <div><small>STUDENT NAME</small><strong>Sayna Arora</strong></div>
+        <div><small>ROLL NUMBER</small><strong>2610998657</strong></div>
+        <div><small>UNIVERSITY</small><strong>Chitkara University</strong></div>
+      </div>
+
+      <div class="page-heading">
+        <div><span class="eyebrow" id="practicalNumber">PRACTICAL 01</span><h2 id="practicalTitle">Client–Server Architecture and HTTP</h2></div>
+        <span class="status-pill">● Practical File</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Practical sections">
+        <button class="tab active" data-tab="aim" role="tab">Aim</button>
+        <button class="tab" data-tab="theory" role="tab">Theory</button>
+        <button class="tab" data-tab="code" role="tab">Source Code</button>
+        <button class="tab" data-tab="output" role="tab">Output</button>
+      </div>
+
+      <article class="panel" id="panel" aria-live="polite"></article>
+      <footer>© 2026 Sayna Arora · Chitkara University <span>Introduction to Web Technologies</span></footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
